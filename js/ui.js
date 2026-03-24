@@ -138,6 +138,7 @@ CC.levelGroups = {
         TutorialBlockWithFriction: 'Part 1',
         TutorialBlockWithoutFriction: 'Part 2',
         TutorialBlockOnSlope: 'Part 3',
+        TankLevelSetpoint: 'Tank Level',
     },
     Multirotor: {
         MultirotorIntro: 'Hover',
