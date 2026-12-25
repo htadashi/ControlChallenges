@@ -176,6 +176,10 @@ CC.levelGroups = {
         TankLevelIntegral: 'Integral Action',
         TankLevelWindup: 'Integral Windup',
     },
+    Shower: {
+        ShowerDeadTime: 'Dead Time',
+        ShowerSmithPredictor: 'Smith Predictor',
+    },
 };
 
 
