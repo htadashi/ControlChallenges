@@ -180,6 +180,11 @@ CC.levelGroups = {
         ShowerDeadTime: 'Dead Time',
         ShowerSmithPredictor: 'Smith Predictor',
     },
+    'Chemical Reactor': {
+        ReactorStabilize: 'Stabilize',
+        ReactorSlowJacket: 'Slow Jacket',
+        ReactorStartup: 'Start-up',
+    },
 };
 
 

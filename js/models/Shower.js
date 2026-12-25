@@ -107,14 +107,7 @@ Models.Shower.prototype.draw = function (ctx, canvas)
     this.trend.draw(ctx, -3.8, -3.9, 7.4, 3.7);
 }
 
-// blue (cold) - gray (warm) - red (hot)
-Models.Shower.prototype.waterColor = function (temperature)
-{
-    const cold = [42,120,214], warm = [205,205,205], hot = [215,48,39];
-    const s = Math.max(-1, Math.min(1, (temperature - 32) / 18));
-    const end = s < 0 ? cold : hot;
-    return 'rgb(' + warm.map((w,i) => Math.round(w + Math.abs(s) * (end[i] - w))).join(',') + ')';
-}
+Models.Shower.prototype.waterColor = function (temperature) { return temperatureColor(temperature, 32, 18); }
 
 Models.Shower.prototype.drawShower = function (ctx)
 {
