@@ -171,6 +171,11 @@ CC.levelGroups = {
         VehicleSteeringSimple: 'Intro',
         VehicleRacing: 'Racing',
     },
+    'Tank Level': {
+        TankLevelProportional: 'Proportional Control',
+        TankLevelIntegral: 'Integral Action',
+        TankLevelWindup: 'Integral Windup',
+    },
 };
 
 
