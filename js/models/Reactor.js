@@ -56,6 +56,8 @@ Models.Reactor.prototype.vars =
     feedTemp: 77,
     feedTempSteps: [77],    // the next step occurs when the temperature was on target for holdTime
     stepsCompleted: 0,
+    feedChange: 0,          // size and time of the last step
+    feedChangeTime: -Infinity,
     setpoint: 77,
     tolerance: 1,
     holdTime: 5,
@@ -84,7 +86,11 @@ Models.Reactor.prototype.simulate = function (dt, controlFunc)
         this.stepsCompleted++;
         if(!this.completed())
         {
-            this.feedTemp = this.feedTempSteps[this.stepsCompleted];
+            const newFeedTemp = this.feedTempSteps[this.stepsCompleted];
+            this.feedChange = newFeedTemp - this.feedTemp;
+            this.feedChangeTime = this.T;
+            this.feedTemp = newFeedTemp;
+            this.trend.mark(this.T, 'feed ' + (this.feedChange > 0 ? '+' : '\u2212') + Math.abs(this.feedChange));
             this.holdTimer = 0;
         }
     }
@@ -152,7 +158,19 @@ Models.Reactor.prototype.drawReactor = function (ctx)
     ctx.fillStyle = color(this.feedTemp);
     ctx.fillRect(-W-1.2, 1.75-pipeR, 1.45+pipeR, 2*pipeR);
     ctx.fillRect(-W+0.25-pipeR, level, 2*pipeR, 1.75-level);
-    TrendPlot.text(ctx, 'feed', -W-1.3, 1.75, 0.19, 'right', TrendPlot.INK);
+    TrendPlot.text(ctx, 'feed', -W-1.3, 1.87, 0.19, 'right', TrendPlot.INK);
+    TrendPlot.text(ctx, this.feedTemp.toFixed(1) + ' \u00B0C', -W-1.3, 1.63, 0.19, 'right', TrendPlot.INK);
+    if(this.T - this.feedChangeTime < 5)
+    {
+        // The change is too small to notice in the color, so point it out for a while.
+        const up = this.feedChange > 0;
+        const highlight = up ? '#d73027' : '#2a78d6';
+        ctx.strokeStyle = highlight;
+        ctx.lineWidth = 0.05;
+        ctx.strokeRect(-W-2.35, 1.48, 1.12, 0.54);
+        drawArrow(ctx, -W-2.6, up ? 1.55 : 1.95, 0, up ? 0.4 : -0.4, 0.07, 0.05);
+        ctx.strokeStyle = wall;
+    }
 
     // product
     ctx.fillStyle = color(this.temperature);
