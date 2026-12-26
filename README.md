@@ -4,7 +4,9 @@ Interactive control systems exercises that run in the browser. Write a controlle
 
 **[▶ Open the exercises](https://htadashi.github.io/ControlChallenges/)** (nothing to install, no account needed)
 
-![A pH neutralization exercise: code editor on the left, animated process and time plots on the right](img/screenshot.png)
+![A chemical reactor exercise: code editor on the left, animated reactor and time plots on the right](img/screenshot.png)
+
+*An on/off controller loses control of a chemical reactor. Can you do better?*
 
 ## Getting started
 
