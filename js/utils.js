@@ -84,3 +84,16 @@ function temperatureColor(temperature, middle, range)
     const end = s < 0 ? cold : hot;
     return 'rgb(' + warm.map((w,i) => Math.round(w + Math.abs(s) * (end[i] - w))).join(',') + ')';
 }
+
+// Box around a label, with an up or down arrow to its left.
+// Points out a change of a disturbance that is hard to see otherwise.
+function drawChangeHighlight(ctx, x, y, width, height, up)
+{
+    ctx.save();
+    ctx.strokeStyle = up ? '#d73027' : '#2a78d6';
+    ctx.lineWidth = 0.05;
+    ctx.strokeRect(x, y, width, height);
+    const middle = y + height/2;
+    drawArrow(ctx, x - 0.25, middle + (up ? -0.2 : 0.2), 0, up ? 0.4 : -0.4, 0.07, 0.05);
+    ctx.restore();
+}
