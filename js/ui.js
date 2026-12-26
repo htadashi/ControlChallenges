@@ -185,6 +185,10 @@ CC.levelGroups = {
         ReactorSlowJacket: 'Slow Jacket',
         ReactorStartup: 'Start-up',
     },
+    'pH Neutralization': {
+        NeutralizationSetpoint: 'Titration Curve',
+        NeutralizationLinearize: 'Linearization',
+    },
 };
 
 
