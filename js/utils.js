@@ -75,3 +75,12 @@ function double_angle(cos,sin)
 {
     return angle_sum(cos,sin,cos,sin)
 }
+
+// blue (cold) - gray (at the middle temperature) - red (hot)
+function temperatureColor(temperature, middle, range)
+{
+    const cold = [42,120,214], warm = [205,205,205], hot = [215,48,39];
+    const s = Math.max(-1, Math.min(1, (temperature - middle) / range));
+    const end = s < 0 ? cold : hot;
+    return 'rgb(' + warm.map((w,i) => Math.round(w + Math.abs(s) * (end[i] - w))).join(',') + ')';
+}

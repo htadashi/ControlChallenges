@@ -12,6 +12,7 @@
 //       }],
 //   });
 //   trend.sample(T, {level: 1.2, setpoint: 1.0});    // once per simulation step
+//   trend.mark(T, 'feed +5');                        // optional, labels an event
 //   trend.draw(ctx, x, y, width, height);            // (x,y) is the lower left corner
 
 var TrendPlot = function(options)
@@ -20,6 +21,7 @@ var TrendPlot = function(options)
     this.timeWindow = options.timeWindow || 40;
     this.timeLabel = options.timeLabel || 'Time';
     this.samples = [];
+    this.marks = [];
 }
 
 TrendPlot.INK = '#0b0b0b';
@@ -31,6 +33,12 @@ TrendPlot.prototype.sample = function(t, values)
     this.samples.push({t: t, values: values});
     // Keep one sample left of the window, so that the line reaches the edge.
     while(this.samples.length > 2 && this.samples[1].t < t - this.timeWindow) this.samples.shift();
+}
+
+// Vertical line through all panels, with a label at the bottom of the first one.
+TrendPlot.prototype.mark = function(t, label)
+{
+    this.marks.push({t: t, label: label});
 }
 
 // Text in level coordinates, where the y-axis points up.
@@ -97,6 +105,17 @@ TrendPlot.prototype.draw = function(ctx, x, y, width, height)
                 ctx.setLineDash([]);
                 legendX -= 0.65;
             }
+        }
+
+        for(const mark of this.marks)
+        {
+            if(mark.t < t0) continue;
+            const markX = toX(mark.t);
+            ctx.strokeStyle = TrendPlot.INK_MUTED;
+            drawLine(ctx, markX, panelY, markX, panelY + plotH, 0.02);
+            if(i > 0) continue;
+            const fits = markX + 0.08 + TrendPlot.textWidth(ctx, mark.label, fontSize) < plotX + plotW;
+            TrendPlot.text(ctx, mark.label, markX + (fits ? 0.08 : -0.08), panelY + 0.14, fontSize, fits ? 'left' : 'right', TrendPlot.INK);
         }
 
         ctx.save();
