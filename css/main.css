@@ -122,6 +122,18 @@ body{background-color:#eef;}
     text-align: center;
 }
 
+.level-topic > h2 {
+    margin: 1em 1em 0 1em;
+    padding-bottom: .3em;
+    border-bottom: 2px solid #A0B1C9;
+    text-align: left;
+}
+
+.level-group h3 {
+    /* the size that the group names had as h2 */
+    font-size: 30px;
+}
+
 .level-group {
     /*border: 2px solid #f00;*/
     display: inline-block;

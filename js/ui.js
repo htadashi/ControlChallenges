@@ -133,61 +133,70 @@ CC.gameLoop = (function() {
     else setTimeout( function() {requestAnimationFrame(CC.gameLoop);}, 200);
 }).bind(CC);
 
-CC.levelGroups = {
-    Tutorial: {
-        TutorialBlockWithFriction: 'Part 1',
-        TutorialBlockWithoutFriction: 'Part 2',
-        TutorialBlockOnSlope: 'Part 3',
+// Level menu: topic > group > level
+CC.levelTopics = {
+    Basics: {
+        Tutorial: {
+            TutorialBlockWithFriction: 'Part 1',
+            TutorialBlockWithoutFriction: 'Part 2',
+            TutorialBlockOnSlope: 'Part 3',
+        },
     },
-    Multirotor: {
-        MultirotorIntro: 'Hover',
-        MultirotorObstacles: 'Obstacles',
-        MultirotorFlip: 'Flip',
+    'Process Control': {
+        'Tank Level': {
+            TankLevelProportional: 'Proportional Control',
+            TankLevelIntegral: 'Integral Action',
+            TankLevelWindup: 'Integral Windup',
+        },
+        Shower: {
+            ShowerDeadTime: 'Dead Time',
+            ShowerSmithPredictor: 'Smith Predictor',
+        },
+        'Chemical Reactor': {
+            ReactorStabilize: 'Stabilize',
+            ReactorSlowJacket: 'Slow Jacket',
+            ReactorStartup: 'Start-up',
+        },
+        'pH Neutralization': {
+            NeutralizationSetpoint: 'Titration Curve',
+            NeutralizationLinearize: 'Linearization',
+        },
     },
-    Airplane: {
-        AirplaneIntro: 'Takeoff',
-        AirplaneLanding: 'Landing',
+    Balancing: {
+        'Ball on Platform': {
+            BallOnPlatformBalance: 'Balance',
+            BallOnPlatformBounce: 'Bounce',
+            BallOnPlatformEdgeBalance: 'Edge Balance',
+        },
+        'Inverted Pendulum': {
+            StabilizeSinglePendulum: 'Stabilize',
+            SwingUpSinglePendulum: 'Swing Up',
+        },
+        'Inverted Double Pendulum': {
+            StabilizeDoublePendulum: 'Stabilize',
+            SwingUpDoublePendulum: 'Swing Up',
+        },
     },
-    'Ball on Platform': {
-        BallOnPlatformBalance: 'Balance',
-        BallOnPlatformBounce: 'Bounce',
-        BallOnPlatformEdgeBalance: 'Edge Balance',
-    },
-    'Inverted Pendulum': {
-        StabilizeSinglePendulum: 'Stabilize',
-        SwingUpSinglePendulum: 'Swing Up',
-    },
-    'Inverted Double Pendulum': {
-        StabilizeDoublePendulum: 'Stabilize',
-        SwingUpDoublePendulum: 'Swing Up',
-    },
-    'Rocket Landing': {
-        RocketLandingNormal: 'Intro',
-        RocketLandingUpsideDown: 'Upside Down',
-        RocketLandingMulti: 'Multiple',
-        RocketLandingHoverslam: 'Hoverslam',
-    },
-    Driving: {
-        VehicleSteeringSimple: 'Intro',
-        VehicleRacing: 'Racing',
-    },
-    'Tank Level': {
-        TankLevelProportional: 'Proportional Control',
-        TankLevelIntegral: 'Integral Action',
-        TankLevelWindup: 'Integral Windup',
-    },
-    Shower: {
-        ShowerDeadTime: 'Dead Time',
-        ShowerSmithPredictor: 'Smith Predictor',
-    },
-    'Chemical Reactor': {
-        ReactorStabilize: 'Stabilize',
-        ReactorSlowJacket: 'Slow Jacket',
-        ReactorStartup: 'Start-up',
-    },
-    'pH Neutralization': {
-        NeutralizationSetpoint: 'Titration Curve',
-        NeutralizationLinearize: 'Linearization',
+    'Vehicles and Flight': {
+        Driving: {
+            VehicleSteeringSimple: 'Intro',
+            VehicleRacing: 'Racing',
+        },
+        Multirotor: {
+            MultirotorIntro: 'Hover',
+            MultirotorObstacles: 'Obstacles',
+            MultirotorFlip: 'Flip',
+        },
+        Airplane: {
+            AirplaneIntro: 'Takeoff',
+            AirplaneLanding: 'Landing',
+        },
+        'Rocket Landing': {
+            RocketLandingNormal: 'Intro',
+            RocketLandingUpsideDown: 'Upside Down',
+            RocketLandingMulti: 'Multiple',
+            RocketLandingHoverslam: 'Hoverslam',
+        },
     },
 };
 
@@ -253,24 +262,28 @@ shortcut.add("Esc",function() {showPopup(null);}, {'type':'keydown','propagate':
 $('.popup').prepend($('<button type="button" class="btn btn-danger closeButton" onclick="showPopup(null);" data-toggle="tooltip" data-placement="bottom" title="Close [ESC]"><span class="glyphicon glyphicon-remove"> </span></button>'));
 
 // level load buttons
-{
+for(let topic_name in CC.levelTopics) {
+    let $topic = $('<div class="level-topic"><h2>' + topic_name + '</h2></div>');
+    $('#levelList').append($topic);
+
     let idx = 0;
-    for(var group_name in CC.levelGroups) {
+    for(let group_name in CC.levelTopics[topic_name]) {
+        let group = CC.levelTopics[topic_name][group_name];
         let group_id = group_name.replaceAll(' ','-');
-        $('#levelList').append($(
+        $topic.append($(
             '<span class="level-group"><div id="' + group_id + '">'
-                +'<h2>'+group_name+'</h2>'
+                +'<h3>'+group_name+'</h3>'
                 +'<img src="img/level_thumbnail/' + group_id + '.png"/>'
             +'</div></span>'
             + ((idx % 2 == 1)?('<br/>'):(''))
         ));
 
-        for(var level_name in CC.levelGroups[group_name]) {
-            var level = new Levels[level_name]();
+        for(let level_name in group) {
+            let level = new Levels[level_name]();
             $('#' + group_id).append(
                 $('<button type="button" class="btn btn-primary level-btn" onclick="CC.loadLevel(\''+level_name+'\');"><div>'
                 + '<img class="difficulty-icon" src="img/difficulty' + level.difficultyRating + '.png"/>'
-                + CC.levelGroups[group_name][level_name] +'</div></button><br/>')
+                + group[level_name] +'</div></button><br/>')
             );
         }
 
