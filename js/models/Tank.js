@@ -50,6 +50,8 @@ Models.Tank.prototype.vars =
     inflow: 0.5,
     inflowSteps: [0.5], // the next step occurs when the level was on target for holdTime
     stepsCompleted: 0,
+    inflowRose: false,          // direction and time of the last step
+    inflowChangeTime: -Infinity,
     tolerance: 0.1,
     holdTime: 5,
     holdTimer: 0,
@@ -75,7 +77,12 @@ Models.Tank.prototype.simulate = function (dt, controlFunc)
         this.stepsCompleted++;
         if(!this.completed())
         {
-            this.inflow = this.inflowSteps[this.stepsCompleted];
+            const newInflow = this.inflowSteps[this.stepsCompleted];
+            this.inflowRose = newInflow > this.inflow;
+            this.inflowChangeTime = this.T;
+            this.inflow = newInflow;
+            // Show only the direction. The inflow is not measured.
+            this.trend.mark(this.T, this.inflowRose ? 'inflow up' : 'inflow down');
             this.holdTimer = 0;
         }
     }
@@ -129,6 +136,10 @@ Models.Tank.prototype.drawTank = function (ctx)
     ctx.fillRect(-W-0.9, 2.15-inStream/2, 1.2, inStream);
     const outStream = pipe * Math.min(1, this.outflow(this.level, this.valve));
     ctx.fillRect(W, 0.15-outStream/2, 1.5, outStream);
+
+    TrendPlot.text(ctx, 'inflow', -W-1.05, 2.15, 0.19, 'right', TrendPlot.INK);
+    if(this.T - this.inflowChangeTime < 5)
+        drawChangeHighlight(ctx, -W-1.8, 1.98, 0.85, 0.34, this.inflowRose);
 
     // liquid
     ctx.fillRect(-W, 0, 2*W, S * Math.min(this.level, this.height));

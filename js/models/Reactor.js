@@ -33,6 +33,7 @@ Models.Reactor = function(params)
                 {key: 'temperature', label: 'reactor', color: '#2a78d6'},
                 {key: 'setpoint', label: 'setpoint', color: '#52514e', dashed: true}]},
             {title: 'Coolant [\u00B0C]', min: 0, max: 60, ticks: [0, 30, 60], series: [
+                {key: 'command', label: 'command', color: '#52514e', dashed: true, width: 0.018},
                 {key: 'coolantTemp', label: 'coolant', color: '#eb6834'}]},
         ],
     });
@@ -117,7 +118,7 @@ Models.Reactor.prototype.extinct = function () { return this.temperature <= this
 
 Models.Reactor.prototype.recordTrend = function ()
 {
-    this.trend.sample(this.T, {temperature: this.temperature, setpoint: this.setpoint, coolantTemp: this.coolantTemp});
+    this.trend.sample(this.T, {temperature: this.temperature, setpoint: this.setpoint, coolantTemp: this.coolantTemp, command: this.coolant_cmd});
 }
 
 Models.Reactor.prototype.draw = function (ctx, canvas)
@@ -163,13 +164,7 @@ Models.Reactor.prototype.drawReactor = function (ctx)
     if(this.T - this.feedChangeTime < 5)
     {
         // The change is too small to notice in the color, so point it out for a while.
-        const up = this.feedChange > 0;
-        const highlight = up ? '#d73027' : '#2a78d6';
-        ctx.strokeStyle = highlight;
-        ctx.lineWidth = 0.05;
-        ctx.strokeRect(-W-2.35, 1.48, 1.12, 0.54);
-        drawArrow(ctx, -W-2.6, up ? 1.55 : 1.95, 0, up ? 0.4 : -0.4, 0.07, 0.05);
-        ctx.strokeStyle = wall;
+        drawChangeHighlight(ctx, -W-2.35, 1.48, 1.12, 0.54, this.feedChange > 0);
     }
 
     // product

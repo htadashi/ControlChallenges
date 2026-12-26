@@ -11,6 +11,7 @@
 //                    {key: 'setpoint', label: 'setpoint', color: '#52514e', dashed: true}],
 //       }],
 //   });
+//   // Later series are drawn on top. A series can also have a line 'width'.
 //   trend.sample(T, {level: 1.2, setpoint: 1.0});    // once per simulation step
 //   trend.mark(T, 'feed +5');                        // optional, labels an event
 //   trend.draw(ctx, x, y, width, height);            // (x,y) is the lower left corner
@@ -101,7 +102,7 @@ TrendPlot.prototype.draw = function(ctx, x, y, width, height)
                 TrendPlot.text(ctx, series.label, legendX, headerY, fontSize, 'right', TrendPlot.INK_MUTED);
                 legendX -= TrendPlot.textWidth(ctx, series.label, fontSize) + 0.1;
                 this.setLineStyle(ctx, series);
-                drawLine(ctx, legendX - 0.4, headerY, legendX, headerY, 0.035);
+                drawLine(ctx, legendX - 0.4, headerY, legendX, headerY, series.width || 0.035);
                 ctx.setLineDash([]);
                 legendX -= 0.65;
             }
@@ -126,7 +127,7 @@ TrendPlot.prototype.draw = function(ctx, x, y, width, height)
         for(const series of panel.series)
         {
             this.setLineStyle(ctx, series);
-            ctx.lineWidth = 0.035;
+            ctx.lineWidth = series.width || 0.035;
             ctx.beginPath();
             for(const s of this.samples) ctx.lineTo(toX(s.t), toY(s.values[series.key]));
             ctx.stroke();

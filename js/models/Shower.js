@@ -42,6 +42,8 @@ Models.Shower.prototype.vars =
     coldTemp: 10,
     steps: [{setpoint: 38, hotTemp: 60}], // the next step occurs when the temperature was on target for holdTime
     stepsCompleted: 0,
+    hotTempChange: 0,       // size and time of the last change
+    hotTempChangeTime: -Infinity,
     tolerance: 1,
     holdTime: 5,
     holdTimer: 0,
@@ -76,7 +78,14 @@ Models.Shower.prototype.simulate = function (dt, controlFunc)
         if(!this.completed())
         {
             this.setpoint = this.steps[this.stepsCompleted].setpoint;
-            this.hotTemp = this.steps[this.stepsCompleted].hotTemp;
+            const newHotTemp = this.steps[this.stepsCompleted].hotTemp;
+            if(newHotTemp != this.hotTemp)
+            {
+                this.hotTempChange = newHotTemp - this.hotTemp;
+                this.hotTempChangeTime = this.T;
+                this.trend.mark(this.T, 'hot ' + (this.hotTempChange > 0 ? '+' : '\u2212') + Math.abs(this.hotTempChange));
+            }
+            this.hotTemp = newHotTemp;
             this.holdTimer = 0;
         }
     }
@@ -126,7 +135,9 @@ Models.Shower.prototype.drawShower = function (ctx)
     ctx.strokeStyle = wall;
     ctx.lineWidth = 0.05;
     ctx.strokeRect(boiler.x, boiler.y, boiler.w, boiler.h);
-    TrendPlot.text(ctx, 'hot', boiler.x + boiler.w/2, 0.15, 0.19, 'center', TrendPlot.INK);
+    TrendPlot.text(ctx, 'hot ' + this.hotTemp + ' \u00B0C', boiler.x + boiler.w/2, 0.15, 0.19, 'center', TrendPlot.INK);
+    if(this.T - this.hotTempChangeTime < 5)
+        drawChangeHighlight(ctx, boiler.x - 0.1, 0.01, boiler.w + 0.2, 0.27, this.hotTempChange > 0);
 
     // cold supply
     ctx.fillStyle = this.waterColor(this.coldTemp);
