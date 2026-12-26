@@ -56,7 +56,7 @@ CC.loadLevel = function(name) {
     this.activeLevel = new Levels[name]();
     $('#levelDescription').html(this.activeLevel.description);
     $('#levelTitle').text(this.activeLevel.title);
-    document.title = this.activeLevel.title +': Control Challenges';
+    document.title = this.activeLevel.title + ' | Control Challenges';
     var savedCode = localStorage.getItem(this.activeLevel.name+"Code");
     if(typeof savedCode == 'string' && savedCode.length > 10)
         this.editor.setValue(savedCode);
