@@ -122,31 +122,43 @@ body{background-color:#eef;}
     text-align: center;
 }
 
-.level-group {
-    /*border: 2px solid #f00;*/
-    display: inline-block;
-    vertical-align: top;
+.level-topic {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.level-topic > h2 {
+    flex-basis: 100%;
+    margin: .6em .5em .3em .5em;
+    padding-bottom: .2em;
+    border-bottom: 2px solid #A0B1C9;
+    text-align: left;
+    font-size: 26px;
 }
 
 .level-group > div {
-    /*border: 2px solid #00f;*/
-    width: 28em;
-    margin: 2em;
-    padding: 1em;
+    width: 17.5em;
+    margin: .7em;
+    padding: .8em;
     background: #A0B1C9;
     border-radius:.5em;
 }
 
+.level-group h3 {
+    margin: .2em 0 .4em 0;
+    font-size: 18px;
+}
+
 .level-group > div > img {
-    width: 19em;
-    padding: 1em;
-    margin: 0.4em;
+    width: 9em;
+    margin-bottom: .6em;
 }
 
 .level-btn {
-    width: 21em;
-    height: 3em;
-    margin: 0.4em;
+    width: 100%;
+    margin: .2em 0;
 }
 
 .level-btn div {

@@ -19,6 +19,7 @@ Models.CruiseControl.prototype.vars =
     targetSpeed: 50,
     speed: 30,
     speedErrorTolerance: .2,
+    throttleErrorTolerance: .1, // the throttle must have settled
     speedHoldTimer: 0,
     drag: 0.0015,
     g: 9.81,
@@ -38,7 +39,7 @@ Models.CruiseControl.prototype.simulate = function (dt, controlFunc)
     this.throttle_cmd = Math.max(-1,Math.min(1,input));
     integrationStep(this, ['speed', 'throttle'], dt);
 
-    if(Math.abs(this.speed - this.targetSpeed) < this.speedErrorTolerance && Math.abs(this.throttle_cmd - this.throttle) < 0.1)
+    if(Math.abs(this.speed - this.targetSpeed) < this.speedErrorTolerance && Math.abs(this.throttle_cmd - this.throttle) < this.throttleErrorTolerance)
         this.speedHoldTimer += dt;
     else
         this.speedHoldTimer = 0;
