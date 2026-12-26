@@ -11,7 +11,13 @@ Levels.CruiseControl2 = function()
     this.description = "This time the target speed and road inclination change constantly. Keep the speed deviation below 0.5 units for 10 seconds.";
     ImageDataCache.load('img/speedometer.png');
     ImageDataCache.load('img/car.png');
-    this.model = new Models.CruiseControl({carImg:'img/car.png',speedometerImg:'img/speedometer.png'});
+    this.model = new Models.CruiseControl({
+        carImg:'img/car.png',
+        speedometerImg:'img/speedometer.png',
+        drag: 5e-4, // with more drag the car cannot reach the target speed
+        speedErrorTolerance: .5,
+        throttleErrorTolerance: .3, // the throttle never settles here, because the target speed keeps changing
+    });
 }
 
 

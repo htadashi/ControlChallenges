@@ -178,6 +178,10 @@ CC.levelTopics = {
         },
     },
     'Vehicles and Flight': {
+        'Cruise Control': {
+            CruiseControlIntro: 'Constant Speed',
+            CruiseControl2: 'Changing Speed',
+        },
         Driving: {
             VehicleSteeringSimple: 'Intro',
             VehicleRacing: 'Racing',
@@ -266,16 +270,14 @@ for(let topic_name in CC.levelTopics) {
     let $topic = $('<div class="level-topic"><h2>' + topic_name + '</h2></div>');
     $('#levelList').append($topic);
 
-    let idx = 0;
     for(let group_name in CC.levelTopics[topic_name]) {
         let group = CC.levelTopics[topic_name][group_name];
         let group_id = group_name.replaceAll(' ','-');
         $topic.append($(
-            '<span class="level-group"><div id="' + group_id + '">'
+            '<div class="level-group"><div id="' + group_id + '">'
                 +'<h3>'+group_name+'</h3>'
                 +'<img src="img/level_thumbnail/' + group_id + '.png"/>'
-            +'</div></span>'
-            + ((idx % 2 == 1)?('<br/>'):(''))
+            +'</div></div>'
         ));
 
         for(let level_name in group) {
@@ -286,8 +288,6 @@ for(let topic_name in CC.levelTopics) {
                 + group[level_name] +'</div></button><br/>')
             );
         }
-
-        idx += 1;
     }
 }
 
